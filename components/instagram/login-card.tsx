@@ -1,5 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import { useActionState } from "react";
+
+import { login, type LoginState } from "@/app/actions/login";
 import { Input } from "@/components/ui/input";
 
 import { InstagramLogo } from "./instagram-logo";
@@ -20,7 +24,11 @@ function FacebookIcon() {
   );
 }
 
+const initialState: LoginState = {};
+
 export function LoginCard() {
+  const [state, formAction, isPending] = useActionState(login, initialState);
+
   return (
     <div className="w-full p-10">
       <div className="mb-10 flex justify-center lg:hidden">
@@ -31,25 +39,34 @@ export function LoginCard() {
         Log into Instagram
       </h1>
 
-      <form
-        className="flex flex-col gap-2"
-        onSubmit={(e) => e.preventDefault()}
-      >
+      <form action={formAction} className="flex flex-col gap-2">
         <Input
+          name="contact"
           type="text"
           placeholder="Mobile number, username or email"
           className="h-12 rounded-xl border-[#DBDBDB] bg-white px-4 text-[15px] shadow-none placeholder:text-[#737373] focus-visible:border-[#A8A8A8] focus-visible:ring-0"
+          required
         />
         <Input
+          name="password"
           type="password"
           placeholder="Password"
           className="h-12 rounded-xl border-[#DBDBDB] bg-white px-4 text-[15px] shadow-none placeholder:text-[#737373] focus-visible:border-[#A8A8A8] focus-visible:ring-0"
+          required
         />
+
+        {state.error && (
+          <p className="rounded-xl bg-[#FEE2E2] px-4 py-3 text-[14px] text-[#B91C1C]">
+            {state.error}
+          </p>
+        )}
+
         <button
           type="submit"
-          className="mt-2 h-12 w-full rounded-full bg-[#97c1f1] text-[15px] font-semibold text-white transition-colors hover:bg-[#86b5ef]"
+          disabled={isPending}
+          className="mt-2 h-12 w-full rounded-full bg-[#0064E0] text-[15px] font-semibold text-white transition-colors hover:bg-[#0056c7] disabled:cursor-not-allowed disabled:opacity-70"
         >
-          Log in
+          {isPending ? "Logging in..." : "Log in"}
         </button>
       </form>
 
@@ -63,17 +80,17 @@ export function LoginCard() {
       <div className="mt-14 flex flex-col gap-3">
         <button
           type="button"
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#DBDBDB] text-[15px] font-semibold text-[#262626] transition-colors hover:bg-[#FAFAFA]"
+          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#DBDBDB] text-[15px] font-semibold text-[#262626] transition-colors hover:bg-[#FAFAFA]"
         >
           <FacebookIcon />
           Log in with Facebook
         </button>
-        <button
-          type="button"
-          className="h-12 w-full rounded-full border border-[#0064E0] bg-white text-[15px] font-semibold text-[#0064E0] transition-colors hover:bg-[#0064E0]/5"
+        <Link
+          href="/accounts/emailsignup"
+          className="flex h-12 w-full items-center justify-center rounded-full border border-[#0064E0] bg-white text-[15px] font-semibold text-[#0064E0] transition-colors hover:bg-[#0064E0]/5"
         >
-          Create new account
-        </button>
+          Create new accounts
+        </Link>
       </div>
 
       <div className="mt-16 flex justify-center">

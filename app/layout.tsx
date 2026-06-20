@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { Grand_Hotel } from "next/font/google";
+
 import "./globals.css";
+
+const instagramBrand = Grand_Hotel({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-instagram-brand",
+});
 
 export const metadata: Metadata = {
   title: "Instagram",
@@ -12,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`${instagramBrand.variable} h-full antialiased`}>
       <head>
         <link
           rel="preload"
@@ -22,7 +30,12 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body
+        className="min-h-full flex flex-col"
+        suppressHydrationWarning
+      >
+        {children}
+      </body>
     </html>
   );
 }

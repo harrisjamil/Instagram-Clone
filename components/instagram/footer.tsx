@@ -1,3 +1,5 @@
+import { ChevronDown } from "lucide-react";
+
 const footerLinks = [
   "Meta",
   "About",
@@ -8,17 +10,18 @@ const footerLinks = [
   "Privacy",
   "Terms",
   "Locations",
-  "Popular",
   "Instagram Lite",
-  "Meta AI",
-  "Threads",
   "Contact Uploading & Non-Users",
   "Meta Verified",
 ];
 
-export function InstagramFooter() {
+export function InstagramFooter({
+  showCopyright = false,
+}: {
+  showCopyright?: boolean;
+}) {
   return (
-    <footer className="px-6 py-5 border-t">
+    <footer className="border-t px-6 py-5">
       <nav className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-3 gap-y-1">
         {footerLinks.map((link) => (
           <a
@@ -30,6 +33,19 @@ export function InstagramFooter() {
           </a>
         ))}
       </nav>
+
+      {showCopyright && (
+        <div className="mx-auto mt-4 flex max-w-5xl flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#8E8E8E]">
+          <button
+            type="button"
+            className="inline-flex items-center gap-0.5 hover:underline"
+          >
+            English
+            <ChevronDown className="size-3" />
+          </button>
+          <span>© 2024 Instagram from Meta</span>
+        </div>
+      )}
     </footer>
   );
 }

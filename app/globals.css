@@ -158,6 +158,11 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+.font-instagram-brand {
+  font-family: var(--font-instagram-brand), cursive !important;
+  font-weight: 400;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -1,101 +1,98 @@
 import Image from "next/image";
 
+import { heroImages } from "@/lib/image-urls";
 import { InstagramLogo } from "./instagram-logo";
-
-const mainStory = {
-  src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=320&h=480&fit=crop",
-  alt: "Friends taking a selfie",
-};
 
 const sideStories = [
   {
-    src: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=200&h=300&fit=crop",
+    src: heroImages.sideLeft,
     alt: "Friend portrait",
-    className: "left-[8%] top-[18%] -rotate-12 scale-90",
+    className: "left-[4%] top-[16%] -rotate-12 sm:left-[8%] sm:top-[18%]",
   },
   {
-    src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=300&fit=crop",
+    src: heroImages.sideRight,
     alt: "Close friend",
-    className: "right-[6%] top-[22%] rotate-12 scale-90",
+    className: "right-[2%] top-[20%] rotate-12 sm:right-[6%] sm:top-[22%]",
   },
 ];
 
 const floatingStories = [
   {
-    src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=120&h=120&fit=crop",
+    src: heroImages.floatLeft,
     alt: "Story reaction",
-    className: "left-[22%] bottom-[28%] -rotate-6",
-    size: 72,
+    className: "left-[18%] bottom-[26%] -rotate-6 sm:left-[22%] sm:bottom-[28%]",
+    sizeClass: "size-14 sm:size-[72px]",
   },
   {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop",
+    src: heroImages.floatRight,
     alt: "Friend moment",
-    className: "right-[20%] bottom-[32%] rotate-6",
-    size: 64,
+    className: "right-[16%] bottom-[30%] rotate-6 sm:right-[20%] sm:bottom-[32%]",
+    sizeClass: "size-12 sm:size-16",
   },
 ];
 
 export function HeroSection() {
   return (
-    <section className="flex flex-col h-full">
-      <InstagramLogo className="h-[96px] w-[96px] shrink-0" />
+    <section className="flex h-full flex-col">
+      <InstagramLogo className="h-16 w-16 shrink-0 sm:h-20 sm:w-20 xl:h-24 xl:w-24" />
 
-      <div className="flex flex-1 flex-col items-center justify-center mt-6">
-        <h1 className="text-center text-[2.8vw] xl:text-[2.8vw] text-[#262626]">
-          See everyday moments from your{" "} <br />
-          <span className="bg-gradient-to-r from-[#FF3040] via-[#E1306C] to-[#A107FF] bg-clip-text text-transparent font-bold">
+      <div className="mt-4 flex flex-1 flex-col items-center justify-center sm:mt-6">
+        <h1 className="text-center text-xl text-[#262626] sm:text-2xl xl:text-[2.8vw]">
+          See everyday moments from your <br />
+          <span className="bg-gradient-to-r from-[#FF3040] via-[#E1306C] to-[#A107FF] bg-clip-text font-bold text-transparent">
             close friends.
           </span>
         </h1>
 
-        <div className="relative w-full max-w-[480px] h-[400px]">
+        <div className="relative mx-auto mt-6 aspect-[6/5] w-full max-w-[480px] sm:mt-8">
           {sideStories.map((story) => (
             <div
               key={story.src}
-              className={`absolute z-10 overflow-hidden rounded-[1.25rem] border-[3px] border-white shadow-[0_8px_24px_rgba(0,0,0,0.12)] ${story.className}`}
-              style={{ width: 130, height: 210 }}
+              className={`absolute w-[26%] max-w-[130px] ${story.className}`}
             >
-              <Image
-                src={story.src}
-                alt={story.alt}
-                width={130}
-                height={210}
-                className="h-full w-full object-cover"
-              />
+              <div className="relative aspect-[13/21] w-full overflow-hidden rounded-[1.25rem] border-[3px] border-white shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
+                <Image
+                  src={story.src}
+                  alt={story.alt}
+                  fill
+                  sizes="130px"
+                  className="object-cover"
+                />
+              </div>
             </div>
           ))}
 
-          <div
-            className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[1.5rem] border-[4px] border-white shadow-[0_12px_32px_rgba(0,0,0,0.15)]"
-            style={{ width: 200, height: 320 }}
-          >
-            <Image
-              src={mainStory.src}
-              alt={mainStory.alt}
-              width={200}
-              height={320}
-              className="h-full w-full object-cover"
-              priority
-            />
+          <div className="absolute left-1/2 top-1/2 z-20 w-[42%] max-w-[200px] -translate-x-1/2 -translate-y-1/2">
+            <div className="relative aspect-[5/8] w-full overflow-hidden rounded-[1.5rem] border-4 border-white shadow-[0_12px_32px_rgba(0,0,0,0.15)]">
+              <Image
+                src={heroImages.main}
+                alt="Friends taking a selfie"
+                fill
+                sizes="200px"
+                className="object-cover"
+                priority
+              />
+            </div>
           </div>
 
           {floatingStories.map((story) => (
             <div
               key={story.src}
-              className={`absolute z-30 overflow-hidden rounded-2xl border-2 border-white shadow-md ${story.className}`}
-              style={{ width: story.size, height: story.size }}
+              className={`absolute z-30 ${story.className} ${story.sizeClass}`}
             >
-              <Image
-                src={story.src}
-                alt={story.alt}
-                width={story.size}
-                height={story.size}
-                className="h-full w-full object-cover"
-              />
+              <div className="relative size-full overflow-hidden rounded-2xl border-2 border-white shadow-md">
+                <Image
+                  src={story.src}
+                  alt={story.alt}
+                  fill
+                  sizes="72px"
+                  className="object-cover"
+                />
+              </div>
             </div>
           ))}
 
-          <div className="absolute left-[14%] top-[30%] z-40 drop-shadow-lg">
+          <div className="absolute left-[12%] top-[28%] z-40 drop-shadow-lg sm:left-[14%] sm:top-[30%]">
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
               <path
                 d="M18 32.5c8.5-6.5 14-11.2 14-17.5C32 9.5 26.5 5 18 5S4 9.5 4 15c0 6.3 5.5 11 14 17.5z"
@@ -110,12 +107,14 @@ export function HeroSection() {
             </svg>
           </div>
 
-          <div className="absolute right-[18%] top-[14%] z-40 rounded-2xl bg-white px-3 py-2 shadow-[0_4px_16px_rgba(0,0,0,0.1)] text-xl">
+          <div className="absolute right-[14%] top-[12%] z-40 rounded-2xl bg-white px-3 py-2 text-lg shadow-[0_4px_16px_rgba(0,0,0,0.1)] sm:right-[18%] sm:top-[14%] sm:text-xl">
             <span aria-hidden="true">😍</span>
-            <span className="ml-1" aria-hidden="true">🔥</span>
+            <span className="ml-1" aria-hidden="true">
+              🔥
+            </span>
           </div>
 
-          <div className="absolute right-[12%] bottom-[22%] z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#1ED760] text-lg font-bold text-white shadow-md">
+          <div className="absolute bottom-[20%] right-[8%] z-40 flex size-10 items-center justify-center rounded-full bg-[#1ED760] text-base font-bold text-white shadow-md sm:bottom-[22%] sm:right-[12%] sm:size-11 sm:text-lg">
             ★
           </div>
         </div>
